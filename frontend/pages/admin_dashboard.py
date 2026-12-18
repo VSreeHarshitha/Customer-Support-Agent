@@ -1,5 +1,6 @@
 import streamlit as st
 import requests
+from frontend.config import API_BASE_URL
 
 st.set_page_config(
     page_title="Admin Dashboard",
@@ -13,7 +14,7 @@ if not user_id:
     st.stop()
 
 res_from_be = requests.get(
-    f"http://127.0.0.1:8000/get_profile/{user_id}"
+    f"{API_BASE_URL}/get_profile/{user_id}"
 )
 
 main_res = res_from_be.json()
@@ -67,7 +68,7 @@ if menu == "Dashboard":
     )
 
     res_from_be = requests.get(
-        "http://127.0.0.1:8000/admin_dashboard_stats"
+        f"{API_BASE_URL}/admin_dashboard_stats"
     )
 
     if res_from_be.status_code == 200:
@@ -148,7 +149,7 @@ if menu == "Dashboard":
     st.subheader("Recent Orders")
 
     orders_res = requests.get(
-        "http://127.0.0.1:8000/admin_recent_orders"
+        f"{API_BASE_URL}/admin_recent_orders"
     )
 
     if orders_res.status_code == 200:
@@ -190,7 +191,7 @@ if menu == "Dashboard":
     st.subheader("Recent Customers")
 
     customers_res = requests.get(
-        "http://127.0.0.1:8000/admin_recent_customers"
+        f"{API_BASE_URL}/admin_recent_customers"
     )
 
     if customers_res.status_code == 200:
@@ -219,7 +220,7 @@ if menu == "Dashboard":
     st.subheader("Recent Support Tickets")
 
     tickets_res = requests.get(
-        "http://127.0.0.1:8000/admin_recent_tickets"
+        f"{API_BASE_URL}/admin_recent_tickets"
     )
 
     if tickets_res.status_code == 200:
@@ -311,7 +312,7 @@ elif menu == "Product Management":
                     }
 
                     res_from_be = requests.post(
-                        "http://127.0.0.1:8000/admin_add_product",
+                        f"{API_BASE_URL}/admin_add_product",
                         json=payload
                     )
 
@@ -337,7 +338,7 @@ elif menu == "Product Management":
         st.subheader("Available Products")
 
         res_from_be = requests.get(
-            "http://127.0.0.1:8000/get_products"
+            f"{API_BASE_URL}/get_products"
         )
 
         if res_from_be.status_code == 200:
@@ -394,7 +395,7 @@ elif menu == "Product Management":
         st.subheader("Manage Existing Products")
 
         res_from_be = requests.get(
-            "http://127.0.0.1:8000/get_products"
+            f"{API_BASE_URL}/get_products"
         )
 
         if res_from_be.status_code == 200:
@@ -472,7 +473,7 @@ elif menu == "Product Management":
                         }
 
                         res_from_be = requests.post(
-                            "http://127.0.0.1:8000/admin_update_product",
+                            f"{API_BASE_URL}/admin_update_product",
                             json=payload
                         )
 
@@ -501,7 +502,7 @@ elif menu == "Product Management":
                     }
 
                     res_from_be = requests.post(
-                        "http://127.0.0.1:8000/admin_delete_product",
+                        f"{API_BASE_URL}/admin_delete_product",
                         json=payload
                     )
 
@@ -527,7 +528,7 @@ elif menu == "Order Management":
     st.title("Order Management")
 
     res_from_be = requests.get(
-        "http://127.0.0.1:8000/admin_get_orders"
+        f"{API_BASE_URL}/admin_get_orders"
     )
 
     if res_from_be.status_code == 200:
@@ -589,7 +590,7 @@ elif menu == "Order Management":
                     ):
 
                         items_res = requests.get(
-                            f"http://127.0.0.1:8000/admin_get_order_items/{order['id']}"
+                            f"{API_BASE_URL}/admin_get_order_items/{order['id']}"
                         )
 
                         if items_res.status_code == 200:
@@ -640,7 +641,7 @@ elif menu == "Order Management":
                         }
 
                         update_res = requests.post(
-                            "http://127.0.0.1:8000/admin_update_order_status",
+                            f"{API_BASE_URL}/admin_update_order_status",
                             json=payload
                         )
 
@@ -692,7 +693,7 @@ elif menu == "Returns & Exchanges":
         st.subheader("Customer Return Requests")
 
         res_from_be = requests.get(
-            "http://127.0.0.1:8000/admin_get_returns"
+            f"{API_BASE_URL}/admin_get_returns"
         )
 
         if res_from_be.status_code == 200:
@@ -760,7 +761,7 @@ elif menu == "Returns & Exchanges":
                         }
 
                         update_res = requests.post(
-                            "http://127.0.0.1:8000/admin_update_return",
+                            f"{API_BASE_URL}/admin_update_return",
                             json=payload
                         )
 
@@ -792,7 +793,7 @@ elif menu == "Returns & Exchanges":
         st.subheader("Customer Exchange Requests")
 
         res_from_be = requests.get(
-            "http://127.0.0.1:8000/admin_get_exchanges"
+            f"{API_BASE_URL}/admin_get_exchanges"
         )
 
         if res_from_be.status_code == 200:
@@ -860,7 +861,7 @@ elif menu == "Returns & Exchanges":
                         }
 
                         update_res = requests.post(
-                            "http://127.0.0.1:8000/admin_update_exchange",
+                            f"{API_BASE_URL}/admin_update_exchange",
                             json=payload
                         )
 
@@ -891,7 +892,7 @@ elif menu == "Support Tickets":
     st.title("Support Ticket Management")
 
     res_from_be = requests.get(
-        "http://127.0.0.1:8000/admin_get_tickets"
+        f"{API_BASE_URL}/admin_get_tickets"
     )
 
     if res_from_be.status_code == 200:
@@ -944,7 +945,7 @@ elif menu == "Support Tickets":
                 # VIEW CONVERSATION
 
                 messages_res = requests.get(
-                    f"http://127.0.0.1:8000/get_ticket_messages/{ticket['id']}"
+                    f"{API_BASE_URL}/get_ticket_messages/{ticket['id']}"
                 )
 
                 if messages_res.status_code == 200:
@@ -992,7 +993,7 @@ elif menu == "Support Tickets":
                         }
 
                         reply_res = requests.post(
-                            "http://127.0.0.1:8000/send_ticket_message",
+                            f"{API_BASE_URL}/send_ticket_message",
                             json=payload
                         )
 
@@ -1039,7 +1040,7 @@ elif menu == "Support Tickets":
                     }
 
                     update_res = requests.post(
-                        "http://127.0.0.1:8000/admin_update_ticket_status",
+                        f"{API_BASE_URL}/admin_update_ticket_status",
                         json=payload
                     )
 
@@ -1072,7 +1073,7 @@ elif menu == "AI Agent Monitoring":
     # ---------------- AGENT STATISTICS ----------------
 
     res_from_be = requests.get(
-        "http://127.0.0.1:8000/admin_agent_stats"
+        f"{API_BASE_URL}/admin_agent_stats"
     )
 
     if res_from_be.status_code == 200:
@@ -1109,7 +1110,7 @@ elif menu == "AI Agent Monitoring":
     st.subheader("Agent Execution Logs")
 
     res_from_be = requests.get(
-        "http://127.0.0.1:8000/admin_agent_logs"
+        f"{API_BASE_URL}/admin_agent_logs"
     )
 
     if res_from_be.status_code == 200:
@@ -1217,7 +1218,7 @@ elif menu == "Knowledge Base":
                 }
 
                 res_from_be = requests.post(
-                    "http://127.0.0.1:8000/admin_upload_document",
+                    f"{API_BASE_URL}/admin_upload_document",
                     files=files,
                     data=data
                 )
@@ -1240,7 +1241,7 @@ elif menu == "Knowledge Base":
         st.subheader("Uploaded Documents")
 
         res_from_be = requests.get(
-            "http://127.0.0.1:8000/admin_get_documents"
+            f"{API_BASE_URL}/admin_get_documents"
         )
 
         if res_from_be.status_code == 200:
@@ -1291,7 +1292,7 @@ elif menu == "Knowledge Base":
                             }
 
                             delete_res = requests.post(
-                                "http://127.0.0.1:8000/admin_delete_document",
+                                f"{API_BASE_URL}/admin_delete_document",
                                 json=payload
                             )
 

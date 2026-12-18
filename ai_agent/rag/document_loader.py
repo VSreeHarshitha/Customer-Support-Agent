@@ -1,10 +1,16 @@
 import requests
+import os
 from pypdf import PdfReader
+
+API_BASE_URL = os.getenv(
+    "BACKEND_URL",
+    "http://127.0.0.1:8000"
+)
 
 
 def load_documents():
 
-    res_from_be = requests.get("http://127.0.0.1:8000/admin_get_documents")
+    res_from_be = requests.get(f"{API_BASE_URL}/admin_get_documents")
 
     documents = res_from_be.json()["documents"]
 

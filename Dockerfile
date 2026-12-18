@@ -8,6 +8,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-EXPOSE 8000
+ENV PYTHONPATH=/app
+
+EXPOSE 8000 8501
 
 CMD ["uvicorn", "backend.main:fastapi_obj", "--host", "0.0.0.0", "--port", "8000"]

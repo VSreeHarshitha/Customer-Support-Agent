@@ -1,5 +1,6 @@
 import streamlit as st
 import requests
+from frontend.config import API_BASE_URL
 
 st.set_page_config(
     page_title="AI Customer Support Agent",
@@ -53,7 +54,7 @@ with t1:
                 }
 
                 res_from_be = requests.post(
-                    "http://127.0.0.1:8000/login",
+                    f"{API_BASE_URL}/login",
                     json=payload
                 )
 
@@ -139,7 +140,7 @@ with t2:
                 }
 
                 res_from_be = requests.post(
-                    "http://127.0.0.1:8000/registration",
+                    f"{API_BASE_URL}/registration",
                     json=payload
                 )
 

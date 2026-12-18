@@ -1,5 +1,6 @@
 import streamlit as st
 import requests
+from frontend.config import API_BASE_URL
 
 st.set_page_config(
     page_title="Customer Dashboard",
@@ -13,7 +14,7 @@ if not user_id:
     st.stop()
 
 res_from_be = requests.get(
-    f"http://127.0.0.1:8000/get_profile/{user_id}"
+    f"{API_BASE_URL}/get_profile/{user_id}"
 )
 
 main_res = res_from_be.json()
@@ -98,7 +99,7 @@ elif st.query_params.get("page") == "checkout":
     st.subheader("Order Summary")
 
     res_from_be = requests.get(
-        f"http://127.0.0.1:8000/get_cart/{user_id}"
+        f"{API_BASE_URL}/get_cart/{user_id}"
     )
 
     if res_from_be.status_code == 200:
@@ -154,7 +155,7 @@ elif st.query_params.get("page") == "checkout":
                         }
 
                         res_from_be = requests.post(
-                            "http://127.0.0.1:8000/place_order",
+                            f"{API_BASE_URL}/place_order",
                             json=payload
                         )
 
@@ -236,7 +237,7 @@ elif menu == "Products":
     st.title("Our Products")
 
     res_from_be = requests.get(
-        "http://127.0.0.1:8000/get_products"
+        f"{API_BASE_URL}/get_products"
     )
 
     if res_from_be.status_code == 200:
@@ -281,7 +282,7 @@ elif menu == "Products":
                         }
 
                         res_from_be = requests.post(
-                            "http://127.0.0.1:8000/add_to_cart",
+                            f"{API_BASE_URL}/add_to_cart",
                             json=payload
                         )
 
@@ -309,7 +310,7 @@ elif menu == "My Cart":
     st.title("My Shopping Cart")
 
     res_from_be = requests.get(
-        f"http://127.0.0.1:8000/get_cart/{user_id}"
+        f"{API_BASE_URL}/get_cart/{user_id}"
     )
 
     if res_from_be.status_code == 200:
@@ -373,7 +374,7 @@ elif menu == "My Cart":
                         }
 
                         requests.post(
-                            "http://127.0.0.1:8000/update_cart",
+                            f"{API_BASE_URL}/update_cart",
                             json=payload
                         )
 
@@ -393,7 +394,7 @@ elif menu == "My Cart":
                         }
 
                         requests.post(
-                            "http://127.0.0.1:8000/remove_from_cart",
+                            f"{API_BASE_URL}/remove_from_cart",
                             json=payload
                         )
 
@@ -437,7 +438,7 @@ elif menu == "My Orders":
     st.title("My Orders")
 
     res_from_be = requests.get(
-        f"http://127.0.0.1:8000/get_orders/{user_id}"
+        f"{API_BASE_URL}/get_orders/{user_id}"
     )
 
     if res_from_be.status_code == 200:
@@ -483,7 +484,7 @@ elif menu == "My Orders":
                 ):
 
                     items_res = requests.get(
-                        f"http://127.0.0.1:8000/get_order_items/{order['id']}"
+                        f"{API_BASE_URL}/get_order_items/{order['id']}"
                     )
 
                     if items_res.status_code == 200:
@@ -521,7 +522,7 @@ elif menu == "My Orders":
                         }
 
                         res_from_be = requests.post(
-                            "http://127.0.0.1:8000/cancel_order",
+                            f"{API_BASE_URL}/cancel_order",
                             json=payload
                         )
 
@@ -611,7 +612,7 @@ elif menu == "Support Tickets":
                     }
 
                     res_from_be = requests.post(
-                        "http://127.0.0.1:8000/create_ticket",
+                        f"{API_BASE_URL}/create_ticket",
                         json=payload
                     )
 
@@ -641,7 +642,7 @@ elif menu == "Support Tickets":
         st.subheader("My Support Tickets")
 
         res_from_be = requests.get(
-            f"http://127.0.0.1:8000/get_tickets/{user_id}"
+            f"{API_BASE_URL}/get_tickets/{user_id}"
         )
 
         if res_from_be.status_code == 200:
@@ -668,7 +669,7 @@ elif menu == "Support Tickets":
                     ):
 
                         messages_res = requests.get(
-                            f"http://127.0.0.1:8000/get_ticket_messages/{ticket['id']}"
+                            f"{API_BASE_URL}/get_ticket_messages/{ticket['id']}"
                         )
 
                         if messages_res.status_code == 200:
@@ -711,7 +712,7 @@ elif menu == "Support Tickets":
                                     }
 
                                     reply_res = requests.post(
-                                        "http://127.0.0.1:8000/send_ticket_message",
+                                        f"{API_BASE_URL}/send_ticket_message",
                                         json=payload
                                     )
 
@@ -787,7 +788,7 @@ elif menu == "AI Support Chatbot":
             with st.spinner("AI is thinking..."):
 
                 response = requests.post(
-                    "http://127.0.0.1:8000/chat",
+                    f"{API_BASE_URL}/chat",
                     json={"query": query})
 
                 st.write("Status Code:", response.status_code)
@@ -843,7 +844,7 @@ elif menu == "My Profile":
                 }
 
                 res_from_be = requests.post(
-                    "http://127.0.0.1:8000/update_profile",
+                    f"{API_BASE_URL}/update_profile",
                     json=payload
                 )
 
