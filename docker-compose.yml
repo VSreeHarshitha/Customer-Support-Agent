@@ -1,0 +1,59 @@
+services:
+
+  # FastAPI Backend
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: csa-backend
+    command: uvicorn backend.main:fastapi_obj --host 0.0.0.0 --port 8000
+    env_file:
+      - .env
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  # Streamlit Frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: csa-frontend
+    command: streamlit run frontend/app.py --server.address=0.0.0.0 --server.port=8501
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Prometheus
+  prometheus:
+    image: prom/prometheus
+    container_name: csa-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Grafana
+  grafana:
+    image: grafana/grafana
+    container_name: csa-grafana-compose
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+# Persistent volumes
+volumes:
+  grafana_data:
